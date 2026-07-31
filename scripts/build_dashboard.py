@@ -335,7 +335,7 @@ for j in range(2, 11):
 bar1 = BarChart()
 bar1.type = 'bar'
 bar1.style = 10
-bar1.title = 'Top 15 States by Distance Ed Enrollment'
+bar1.title = 'Top 15 States by Enrollment'
 bar1.y_axis.title = None
 bar1.x_axis.title = None
 bar1.legend = None
@@ -344,40 +344,45 @@ cats = Reference(ws_dash, min_col=2, min_row=top15_first, max_row=top15_last)
 bar1.add_data(data, titles_from_data=True)
 bar1.set_categories(cats)
 bar1.height = 9
-bar1.width = 16
+bar1.width = 15
 s = bar1.series[0]
 s.graphicalProperties.solidFill = BLUE
 bar1.gapWidth = 40
-ws_dash.add_chart(bar1, f'B{th_row+top_n+4}')
+chart_row = th_row + top_n + 5
+ws_dash.add_chart(bar1, f'B{chart_row}')
 
 # 2) Bar chart: Top 15 states by % offering
 bar2 = BarChart()
 bar2.type = 'bar'
 bar2.style = 10
-bar2.title = '% Districts Offering Distance Ed (Top 15 States)'
+bar2.title = '% Offering Distance Ed'
 bar2.legend = None
 data2 = Reference(ws_dash, min_col=6, min_row=hdr_row, max_row=pct15_last)
 cats2 = Reference(ws_dash, min_col=5, min_row=pct15_first, max_row=pct15_last)
 bar2.add_data(data2, titles_from_data=True)
 bar2.set_categories(cats2)
 bar2.height = 9
-bar2.width = 16
+bar2.width = 15
 bar2.series[0].graphicalProperties.solidFill = GOLD
 bar2.gapWidth = 40
-ws_dash.add_chart(bar2, f'E{th_row+top_n+4}')
+ws_dash.add_chart(bar2, f'H{chart_row}')
 
 # 3) Pie chart: national demographic breakdown
 pie = PieChart()
-pie.title = 'National Distance Ed Enrollment by Race/Ethnicity'
+pie.title = 'Enrollment by Race/Ethnicity'
 data3 = Reference(ws_dash, min_col=demo_col+1, min_row=hdr_row, max_row=demo_last)
 cats3 = Reference(ws_dash, min_col=demo_col, min_row=demo_first, max_row=demo_last)
 pie.add_data(data3, titles_from_data=True)
 pie.set_categories(cats3)
 pie.height = 9
-pie.width = 16
+pie.width = 15
 pie.dataLabels = DataLabelList()
 pie.dataLabels.showPercent = True
-ws_dash.add_chart(pie, f'H{th_row+top_n+4}')
+pie.dataLabels.showCatName = False
+pie.dataLabels.showVal = False
+pie.dataLabels.showSerName = False
+pie.dataLabels.showLegendKey = False
+ws_dash.add_chart(pie, f'N{chart_row}')
 
 ws_dash.sheet_properties.tabColor = NAVY
 ws_sum.sheet_properties.tabColor = BLUE
